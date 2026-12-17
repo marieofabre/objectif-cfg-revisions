@@ -245,4 +245,782 @@ button:focus-visible {
   background: var(--card);
   color: var(--pr);
   border-color: var(--bd);
-  min-height: 46
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.counter {
+  background: var(--card);
+  color: var(--pr);
+  border: 2px solid var(--bd);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.prog {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(109, 40, 217, 0.14);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6D28D9, #DB2777);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-radius: 26px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  animation: cardIn 0.28s ease-out;
+}
+
+.card.win {
+  border-color: var(--ok-bd);
+  animation: winPop 0.42s ease;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--pr-soft);
+  color: var(--pr);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.q {
+  margin: 0;
+  font-size: clamp(23px, 4.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--tx);
+  font-family: var(--font);
+}
+
+.audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-audio {
+  background: var(--pr-soft);
+  color: var(--pr);
+  border-color: var(--bd);
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-audio.speaking {
+  background: var(--pr);
+  color: #FFFFFF;
+  border-color: var(--pr);
+}
+
+.btn-mic {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--pink-soft);
+  color: var(--pink);
+  border-color: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-mic.listening {
+  background: var(--pink);
+  color: #FFFFFF;
+  animation: pulse 1.2s infinite;
+}
+
+.mic-status {
+  margin-top: 8px;
+  min-height: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.my-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--pink-soft);
+  border: 2px dashed var(--pink);
+  font-size: 17px;
+}
+
+.my-box strong {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 4px;
+}
+
+.ans-box {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--pr-soft);
+  border-left: 5px solid var(--pr);
+  font-size: 19px;
+}
+
+.ans-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--pr);
+  margin-bottom: 6px;
+}
+
+.btn-show {
+  width: 100%;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #6D28D9, #9333EA);
+  color: #FFFFFF;
+  font-size: 19px;
+  padding: 15px 20px;
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn-ok {
+  background: var(--ok-bg);
+  color: var(--ok-tx);
+  border-color: var(--ok-bd);
+}
+
+.btn-no {
+  background: var(--no-bg);
+  color: var(--no-tx);
+  border-color: var(--no-bd);
+}
+
+.result {
+  text-align: center;
+}
+
+.trophy {
+  font-size: 68px;
+  line-height: 1.1;
+  animation: winPop 0.6s ease;
+}
+
+.score-pill {
+  display: inline-block;
+  background: var(--pr-soft);
+  color: var(--pr);
+  font-size: 44px;
+  font-weight: 800;
+  padding: 10px 28px;
+  border-radius: 999px;
+  margin: 12px 0;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-90px);
+  background: #16A34A;
+  color: #FFFFFF;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 17px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+  opacity: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes winPop {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@media (max-width: 600px) {
+  .choice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+<div id="toast" aria-live="polite"></div>
+<main id="app"></main>
+
+<script>
+var D = [
+  ["Orientation","Quels sont les 3 lieux de formation possibles après la 3ème ?","Le lycée professionnel et le CFA (centre de formation d’apprentis)."],
+  ["Orientation","Que veut dire SEGPA ?","Section d’enseignement général et professionnel adapté."],
+  ["Orientation","Qu’est-ce que le CFG ?","Le certificat de formation générale : un examen que les élèves passent en fin de 3ème."],
+  ["Orientation","Que veut dire CAP ?","Certificat d’aptitude professionnelle."],
+  ["Orientation","Qu’est-ce qu’un CFA ?","Un centre de formation d’apprentis. On y prépare un diplôme en alternant les périodes de formation au CFA et le travail en entreprise."],
+  ["Orientation","Que signe-t-on quand on commence un apprentissage ?","Un contrat d’apprentissage."],
+  ["Orientation","Comment appelle-t-on une personne qui a signé un contrat d’apprentissage ?","Un apprenti ou une apprentie."],
+  ["Orientation","Quels sont les avantages et les particularités de l’apprentissage ?","J’ai le statut d’apprenti(e) salarié(e), je suis rémunéré(e), j’ai 5 semaines de congés payés par an et je partage mon temps entre l’entreprise et le CFA."],
+  ["Orientation","Combien de semaines de vacances a un lycéen ?","Environ 16 semaines de vacances scolaires par an."],
+  ["Orientation","Qu’est-ce qu’une convention de stage ?","C’est le document obligatoire qui fixe les conditions du stage. Elle est signée par le stagiaire, son responsable légal, le collège et l’entreprise."],
+  ["Orientation","Dans quel établissement peux-tu faire la formation que tu souhaites ?","Je peux préparer un CAP en lycée professionnel ou en CFA, selon la formation et le métier choisis."],
+  ["Orientation","Quelles sont les différences entre la formation en lycée professionnel et en CFA ?","Au lycée professionnel, j’ai le statut scolaire, des cours au lycée et des périodes de stage. En CFA, j’ai le statut d’apprenti : je partage mon temps entre le CFA et l’entreprise, je suis salarié et j’ai des congés payés."],
+  ["Orientation","Quel statut a un élève de 3ème ?","Il a le statut de collégien, avec un statut scolaire."],
+  ["Orientation","Quel est le rôle des stages de 3ème ?","Ils permettent de découvrir un métier et le monde professionnel, de consolider ses connaissances et de confirmer ses choix d’orientation."],
+  ["Orientation","Quel est le document qui lie le stagiaire, le collège et l’entreprise ?","La convention de stage."],
+  ["Orientation","Qui signe la convention de stage ?","Le responsable légal, le chef d’établissement, l’élève et le responsable de l’entreprise."],
+  ["Orientation","Quelles sont les obligations du stagiaire ?","Respecter le règlement intérieur de l’entreprise, les règles d’hygiène et de sécurité, arriver à l’heure et effectuer le travail demandé."],
+  ["Orientation","Quels sont les moyens de contacter une entreprise pour trouver un stage ?","Téléphoner, se présenter directement à l’accueil ou envoyer une lettre/un mail."],
+  ["Orientation","Comment as-tu trouvé tes stages ?","Réponse personnelle : expliquer les démarches faites (recherches d’entreprises, appels, déplacements, présentation, rendez-vous…)."],
+  ["Orientation","Raconte une journée de stage.","Réponse personnelle : dire où tu étais, à quelle heure tu arrivais, les tâches réalisées, les personnes rencontrées et ce que tu as appris."],
+  ["Orientation","Raconte un projet réalisé en atelier.","Réponse personnelle : présenter le projet, les étapes, les outils ou matériaux utilisés, les règles de sécurité, les difficultés et le résultat."],
+  ["Orientation","Quelles règles de sécurité faut-il respecter en atelier ?","Écouter les consignes, porter les équipements de protection adaptés, attacher les cheveux si besoin, utiliser correctement les outils et machines, garder son espace rangé et prévenir l’adulte en cas de problème."],
+  ["Contrats et travail","Quels sont les différents contrats de travail ?","Le CDI (contrat à durée indéterminée), le CDD (contrat à durée déterminée) et le contrat d’apprentissage."],
+  ["Contrats et travail","Quelle est la différence entre un CDI et un CDD ?","Un CDI n’a pas de date de fin prévue. Un CDD est conclu pour une durée limitée et prévoit une date de fin ou un terme."],
+  ["Contrats et travail","À quoi sert un contrat de travail ?","Il précise les conditions de travail et les droits et devoirs du salarié et de l’employeur."],
+  ["Contrats et travail","Quels sont les droits et les devoirs dans un contrat de travail ?","Le salarié a droit notamment à un salaire, au respect de ses horaires et à la sécurité. Il doit respecter les horaires, les consignes, le règlement et effectuer le travail demandé. L’employeur doit payer le salaire, protéger la santé et la sécurité et respecter le contrat."],
+  ["Contrats et travail","Que sais-tu du contrat d’apprentissage ?","C’est un contrat de travail qui permet de préparer un diplôme en alternant la formation en CFA et le travail en entreprise. L’apprenti est salarié, reçoit un salaire et bénéficie de congés payés."],
+  ["Contrats et travail","Qu’est-ce que le SMIC ?","Le salaire minimum interprofessionnel de croissance : c’est le salaire minimum légal. Un employeur ne peut généralement pas payer un salarié majeur moins que le SMIC."],
+  ["Contrats et travail","Quel est le montant du SMIC en France ?","Au 1er décembre 2026, le SMIC est de 12,51 € brut de l’heure, soit 1 897,35 € brut par mois pour 35 heures par semaine. Le montant évolue régulièrement."],
+  ["Contrats et travail","Quel salaire est le plus élevé : le brut ou le net ?","Le salaire brut est plus élevé. Le salaire net est ce que le salarié reçoit après déduction des cotisations."],
+  ["Contrats et travail","À quoi servent les cotisations prélevées sur le salaire ?","Elles financent notamment la protection sociale : maladie, retraite, chômage et autres prestations."],
+  ["Contrats et travail","Qu’est-ce que le travail « au noir » ?","C’est un travail qui n’est pas déclaré. Il est illégal et prive le salarié de protections."],
+  ["Contrats et travail","Que faut-il faire en cas d’accident du travail ?","Prévenir rapidement l’employeur, faire constater ses blessures par un médecin et suivre les démarches de déclaration. L’accident peut ouvrir droit à une prise en charge et à des indemnités."],
+  ["Contrats et travail","Combien de semaines de congés a un apprenti ?","En principe, 5 semaines de congés payés par an."],
+  ["Chercher un emploi","Quels sont les 2 documents utiles pour chercher un emploi ?","Un CV et une lettre de motivation."],
+  ["Chercher un emploi","Qu’est-ce qu’un CV ?","Le curriculum vitae : un document qui présente le parcours scolaire, les expériences (stages), les compétences, les qualités et les loisirs."],
+  ["Chercher un emploi","Quelles informations trouve-t-on dans un CV ?","Le nom, le prénom, l’âge ou les informations personnelles utiles, les stages et expériences, les diplômes, les qualités et les loisirs."],
+  ["Chercher un emploi","À quoi sert une lettre de motivation ?","Elle explique pourquoi je souhaite ce poste ou cette formation et met en avant mes qualités, mes compétences et ma motivation."],
+  ["Chercher un emploi","Comment as-tu cherché ton stage ?","Réponse personnelle : j’ai recherché des entreprises, pris contact, demandé un rendez-vous, préparé ma présentation et rencontré l’entreprise."],
+  ["Citoyenneté","À quel âge est-on majeur en France ?","À 18 ans."],
+  ["Citoyenneté","Qu’est-ce qui change à 18 ans ?","À 18 ans, je deviens majeur. Je peux voter, signer des contrats et prendre mes décisions moi-même."],
+  ["Citoyenneté","Que signifie « suffrage universel » ?","Le droit de vote est accordé à tous les citoyens qui remplissent les conditions prévues par la loi."],
+  ["Citoyenneté","À quoi sert la carte Vitale ?","Elle permet de justifier ses droits à l’Assurance maladie et facilite le remboursement des soins."],
+  ["Citoyenneté","À quoi sert la Sécurité sociale ?","Elle protège les personnes contre certains risques de la vie et prend en charge une partie des frais de santé."],
+  ["Citoyenneté","Quelles sont les valeurs de la République française ?","La liberté, l’égalité et la fraternité."],
+  ["Citoyenneté","Donne un exemple de liberté.","La liberté d’expression : je peux donner mon opinion et dire ce que je pense, dans le respect des autres."],
+  ["Citoyenneté","Donne un exemple d’égalité.","Par exemple, les filles et les garçons ont les mêmes droits et doivent pouvoir accéder aux mêmes possibilités."],
+  ["Citoyenneté","Donne un exemple de fraternité.","Par exemple, aider un camarade en difficulté ou faire preuve de solidarité."],
+  ["Citoyenneté","Qu’est-ce que la laïcité ?","La laïcité garantit la liberté de conscience : chacun est libre de croire, de ne pas croire ou de changer de conviction. L’État et les services publics sont neutres à l’égard des religions et chacun respecte la liberté des autres."],
+  ["Citoyenneté","Quels sont les symboles de la République française ?","La devise « Liberté, Égalité, Fraternité », le drapeau bleu-blanc-rouge, l’hymne national (La Marseillaise) et Marianne. La fête nationale est le 14 juillet."],
+  ["Citoyenneté","Quel est le système politique de la France ?","Une République démocratique : les citoyens élisent leurs représentants et le pouvoir s’exerce dans le cadre des institutions."],
+  ["Mon oral","Présente-toi.","Réponse personnelle : nom, prénom, âge, collège et langues parlées. Parle lentement et regarde le jury."],
+  ["Mon oral","Quelles règles de politesse faut-il respecter à l’oral ?","Attendre son tour, dire bonjour, merci et au revoir, respecter le temps de parole et parler correctement au jury."],
+  ["Mon oral","Raconte une journée de stage.","Réponse personnelle : je partais à… J’arrivais à… Je commençais par… Puis… Enfin… Je rentrais à…"],
+  ["Mon oral","Quelles règles d’hygiène et de sécurité as-tu respectées en stage, et pourquoi ?","Réponse personnelle : me laver les mains, porter une tenue ou un équipement adapté… pour éviter les accidents et protéger ma santé."],
+  ["Mon oral","Qu’as-tu appris grâce à tes stages ?","Réponse personnelle : grâce à mes stages, j’ai appris… J’ai découvert… Je sais maintenant…"],
+  ["Mon oral","Quelles qualités faut-il pour le métier que tu as choisi ?","Réponse personnelle : être patient, minutieux, organisé, dynamique, savoir travailler en équipe…"],
+  ["Mon oral","Que feras-tu l’année prochaine ?","Réponse personnelle, au futur : « L’année prochaine, je ferai un CAP… au lycée professionnel / en CFA… car… »"],
+  ["Mon oral","Quels sont tes points forts et ce que tu dois améliorer ?","Réponse personnelle : « Mes points forts sont… Je dois encore améliorer… »"],
+  ["Mon oral","Quels sont tes centres d’intérêt ?","Réponse personnelle : parler de ce que tu aimes faire en dehors de l’école et expliquer pourquoi."],
+  ["Mon oral","Comment as-tu fait des recherches sur ton projet d’orientation ?","Réponse personnelle : parler des recherches sur Internet, au CDI, dans des brochures, auprès des enseignants, de la famille ou de professionnels."]
+];
+
+var ICONS = {
+  "Orientation": "🧭",
+  "Contrats et travail": "💼",
+  "Chercher un emploi": "📄",
+  "Citoyenneté": "🏛️",
+  "Mon oral": "🎤"
+};
+var PRAISES = ["Bravo ! 🔥", "Super ! ✨", "Tu gères ! 💪", "Bien joué ! 🌟", "Top ! 🚀"];
+
+var app = document.getElementById("app");
+var pool = [], i = 0, seen = false, ok = 0, bad = [], cur = "";
+var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+var recognition = null, isListening = false, transcript = "";
+var speakingKey = "";
+
+/* Lecture à voix haute (SpeechSynthesis) */
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  speakingKey = "";
+  updateSpeechButtons();
+}
+
+function speakText(text, key) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Lecture vocale non disponible sur ce navigateur");
+    return;
+  }
+  if (speakingKey === key) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "fr-FR";
+  u.rate = 0.95;
+  speakingKey = key;
+  updateSpeechButtons();
+  u.onend = function() {
+    speakingKey = "";
+    updateSpeechButtons();
+  };
+  u.onerror = function() {
+    speakingKey = "";
+    updateSpeechButtons();
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function updateSpeechButtons() {
+  document.querySelectorAll("[data-speak]").forEach(function(btn) {
+    var k = btn.getAttribute("data-speak");
+    if (k === speakingKey) {
+      btn.classList.add("speaking");
+      btn.textContent = "⏹ Arrêter la lecture";
+    } else {
+      btn.classList.remove("speaking");
+      btn.textContent = k === "ans" ? "🔊 Lire la réponse" : "🔊 Écouter la question";
+    }
+  });
+}
+
+/* Confettis */
+var canvas = document.getElementById("confetti");
+var ctx = canvas.getContext("2d");
+var parts = [], animId = null;
+
+function fireConfetti(count) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ["#6D28D9", "#DB2777", "#F59E0B", "#16A34A", "#2563EB"];
+  for (var k = 0; k < count; k++) {
+    parts.push({
+      x: canvas.width * (0.2 + Math.random() * 0.6),
+      y: canvas.height * 0.35,
+      vx: (Math.random() - 0.5) * 13,
+      vy: -(6 + Math.random() * 8),
+      size: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 12,
+      life: 1
+    });
+  }
+  if (!animId) loopConfetti();
+}
+
+function loopConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (var k = parts.length - 1; k >= 0; k--) {
+    var p = parts[k];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.35;
+    p.rot += p.vr;
+    p.life -= 0.016;
+    if (p.life <= 0 || p.y > canvas.height + 20) {
+      parts.splice(k, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+    ctx.restore();
+  }
+  if (parts.length) {
+    animId = requestAnimationFrame(loopConfetti);
+  } else {
+    animId = null;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+var toastTimer = null;
+function showToast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.classList.remove("show");
+  }, 1300);
+}
+
+function stopMic() {
+  if (recognition && isListening) {
+    try { recognition.stop(); } catch (e) {}
+  }
+  isListening = false;
+}
+
+function sh(a) {
+  a = a.slice();
+  for (var k = a.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1));
+    var t = a[k];
+    a[k] = a[j];
+    a[j] = t;
+  }
+  return a;
+}
+
+function themes() {
+  var o = {};
+  D.forEach(function(d) {
+    o[d[0]] = (o[d[0]] || 0) + 1;
+  });
+  return o;
+}
+
+function home() {
+  stopMic();
+  stopSpeech();
+  var t = themes();
+  var h = '<div class="hero">';
+  h += '<div class="hero-tag">🎓 Oral du CFG • SEGPA</div>';
+  h += '<h1>Objectif CFG</h1>';
+  h += '<p>Choisis un thème pour réviser l’oral. Écoute la question, réponds à voix haute ou au micro, puis vérifie.</p>';
+  h += '</div>';
+  h += '<div class="themes">';
+  h += '<button class="btn-all" data-t="">🚀 Tout réviser (' + D.length + ' questions)</button>';
+  Object.keys(t).forEach(function(k) {
+    var ic = ICONS[k] || "📘";
+    h += '<button class="btn-theme" data-t="' + k + '">';
+    h += '<span class="theme-left"><span class="theme-emoji">' + ic + '</span><span>' + k + '</span></span>';
+    h += '<span class="theme-count">' + t[k] + '</span>';
+    h += '</button>';
+  });
+  h += '<button class="btn-secondary" id="fiches">📥 Télécharger les fiches de révision</button>';
+  h += '</div>';
+  app.innerHTML = h;
+
+  app.querySelectorAll("button[data-t]").forEach(function(b) {
+    b.onclick = function() { start(b.getAttribute("data-t")); };
+  });
+  document.getElementById("fiches").onclick = ficheMenu;
+}
+
+function ficheMenu() {
+  stopMic();
+  stopSpeech();
+  var cats = Object.keys(themes());
+  var h = '<div class="card">';
+  h += '<span class="tag">📥 Fiches de révision</span>';
+  h += '<h2 style="margin:0 0 8px;font-size:26px;color:var(--pr)">Télécharger une fiche</h2>';
+  h += '<p style="margin:0 0 16px;color:var(--muted)">Choisis une catégorie pour télécharger une fiche imprimable.</p>';
+  h += '<div class="stack">';
+  cats.forEach(function(c) {
+    var ic = ICONS[c] || "📘";
+    h += '<button class="btn-theme" data-f="' + c + '"><span class="theme-left"><span class="theme-emoji">' + ic + '</span><span>' + c + '</span></span><span class="theme-count">Télécharger</span></button>';
+  });
+  h += '<button class="btn-all" id="fa">📦 Toutes les fiches</button>';
+  h += '<button class="btn-menu" id="fm">← Retour au menu</button>';
+  h += '</div></div>';
+  app.innerHTML = h;
+
+  app.querySelectorAll("[data-f]").forEach(function(b) {
+    b.onclick = function() { downloadFiche(b.getAttribute("data-f")); };
+  });
+  document.getElementById("fa").onclick = function() { downloadFiche(""); };
+  document.getElementById("fm").onclick = home;
+}
+
+function downloadFiche(theme) {
+  var data = D.filter(function(d) { return !theme || d[0] === theme; });
+  var title = theme || "Toutes les catégories";
+  var content = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche CFG - ' + title + '</title><style>body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;color:#222}h1{color:#6D28D9}h2{color:#6D28D9;border-bottom:2px solid #EDE9FE;padding-bottom:6px}article{break-inside:avoid;margin:18px 0;padding:12px 16px;background:#FAF5FF;border-radius:10px}strong{display:block;font-size:1.1em;margin-bottom:4px}p{margin:4px 0}@media print{body{margin:10mm}}</style></head><body><h1>Objectif CFG — Fiche de révision</h1><h2>' + title + '</h2>';
+  data.forEach(function(d) {
+    content += '<article><strong>Question : ' + d[1] + '</strong><p><b>Réponse :</b> ' + d[2] + '</p></article>';
+  });
+  content += '</body></html>';
+
+  var blob = new Blob([content], { type: "text/html;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "Fiche-CFG-" + title.replace(/[^a-z0-9]/gi, "-") + ".html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+}
+
+function start(t, list) {
+  stopMic();
+  stopSpeech();
+  cur = t;
+  pool = sh(list || D.filter(function(d) { return !t || d[0] === t; }));
+  i = 0;
+  ok = 0;
+  bad = [];
+  seen = false;
+  transcript = "";
+  card();
+}
+
+function card() {
+  if (i >= pool.length) return end();
+
+  var d = pool[i];
+  var ic = ICONS[d[0]] || "📘";
+  var pct = (i / pool.length) * 100;
+
+  var h = '<div class="bar">';
+  h += '<button class="btn-menu" id="m">← Menu</button>';
+  h += '<span class="counter">' + (i + 1) + ' / ' + pool.length + '</span>';
+  h += '</div>';
+  h += '<div class="prog"><div class="prog-fill" style="width:' + pct + '%"></div></div>';
+  h += '<div class="card" id="qcard">';
+  h += '<span class="tag">' + ic + ' ' + d[0] + '</span>';
+  h += '<p class="q">' + d[1] + '</p>';
+
+  h += '<div class="audio-row">';
+  h += '<button type="button" class="btn-audio" data-speak="q">🔊 Écouter la question</button>';
+  if (seen) {
+    h += '<button type="button" class="btn-audio" data-speak="ans">🔊 Lire la réponse</button>';
+  }
+  h += '</div>';
+
+  if (transcript) {
+    h += '<div class="my-box"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out">' + escapeHtml(transcript) + '</span></div>';
+  } else {
+    h += '<div class="my-box" id="my-box" style="display:none"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out"></span></div>';
+  }
+
+  if (seen) {
+    h += '<div class="ans-box"><span class="ans-label">💡 Réponse attendue</span>' + d[2] + '</div>';
+    h += '<div class="choice-row">';
+    h += '<button class="btn-ok" id="y">✅ Je savais</button>';
+    h += '<button class="btn-no" id="n">🔁 À revoir</button>';
+    h += '</div>';
+  } else {
+    if (SpeechRec) {
+      h += '<button type="button" class="btn-mic" id="mic"><span>🎤</span><span id="mic-label">Répondre au micro</span></button>';
+      h += '<div class="mic-status" id="mic-status"></div>';
+    } else {
+      h += '<div class="mic-status">Dictée micro non disponible sur ce navigateur.</div>';
+    }
+    h += '<button type="button" class="btn-show" id="s">👀 Voir la réponse</button>';
+  }
+
+  h += '</div>';
+  app.innerHTML = h;
+
+  document.getElementById("m").onclick = home;
+
+  app.querySelectorAll("[data-speak]").forEach(function(btn) {
+    btn.onclick = function() {
+      var k = btn.getAttribute("data-speak");
+      speakText(k === "ans" ? d[2] : d[1], k);
+    };
+  });
+
+  if (seen) {
+    document.getElementById("y").onclick = function() {
+      stopSpeech();
+      ok++;
+      var qc = document.getElementById("qcard");
+      if (qc) qc.classList.add("win");
+      fireConfetti(30);
+      showToast(PRAISES[Math.floor(Math.random() * PRAISES.length)]);
+      setTimeout(next, 420);
+    };
+    document.getElementById("n").onclick = function() {
+      stopSpeech();
+      bad.push(d);
+      next();
+    };
+  } else {
+    var micBtn = document.getElementById("mic");
+    if (micBtn) micBtn.onclick = toggleMic;
+    document.getElementById("s").onclick = function() {
+      stopMic();
+      stopSpeech();
+      seen = true;
+      card();
+    };
+  }
+}
+
+function toggleMic() {
+  if (!SpeechRec) return;
+  stopSpeech();
+  var btn = document.getElementById("mic");
+  var label = document.getElementById("mic-label");
+  var status = document.getElementById("mic-status");
+  var box = document.getElementById("my-box");
+  var out = document.getElementById("tx-out");
+
+  if (isListening) {
+    stopMic();
+    if (btn) btn.classList.remove("listening");
+    if (label) label.textContent = "Répondre au micro";
+    if (status) status.textContent = "Enregistrement arrêté.";
+    return;
+  }
+
+  try {
+    recognition = new SpeechRec();
+    recognition.lang = "fr-FR";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onstart = function() {
+      isListening = true;
+      transcript = "";
+      if (btn) btn.classList.add("listening");
+      if (label) label.textContent = "Arrêter le micro";
+      if (status) status.textContent = "Je t’écoute… parle tranquillement.";
+      if (box) box.style.display = "block";
+      if (out) out.textContent = "";
+    };
+
+    recognition.onresult = function(e) {
+      var txt = "";
+      for (var k = 0; k < e.results.length; k++) {
+        txt += e.results[k][0].transcript + " ";
+      }
+      transcript = txt.trim();
+      if (box) box.style.display = "block";
+      if (out) out.textContent = transcript;
+    };
+
+    recognition.onerror = function(e) {
+      isListening = false;
+      if (btn) btn.classList.remove("listening");
+      if (label) label.textContent = "Répondre au micro";
+      if (status) {
+        status.textContent = e.error === "not-allowed"
+          ? "Autorise l’accès au micro dans ton navigateur."
+          : "Impossible d’écouter. Réessaie.";
+      }
+    };
+
+    recognition.onend = function() {
+      isListening = false;
+      if (btn) btn.classList.remove("listening");
+      if (label) label.textContent = "Répondre au micro";
+      if (status && !status.textContent.includes("Autorise") && !status.textContent.includes("Impossible")) {
+        status.textContent = transcript ? "Terminé ! Compare ta réponse." : "Aucune voix détectée.";
+      }
+    };
+
+    recognition.start();
+  } catch (err) {
+    if (status) status.textContent = "Erreur de démarrage du micro.";
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function next() {
+  stopMic();
+  stopSpeech();
+  i++;
+  seen = false;
+  transcript = "";
+  card();
+}
+
+function end() {
+  stopMic();
+  stopSpeech();
+  var pct = pool.length ? ok / pool.length : 0;
+  var heading = pct >= 0.8 ? "Excellent !" : pct >= 0.5 ? "Très bien, continue !" : "On s’entraîne encore !";
+  var emoji = pct >= 0.8 ? "🏆" : pct >= 0.5 ? "🎉" : "💪";
+  if (pct >= 0.5) fireConfetti(pct >= 0.8 ? 85 : 45);
+
+  var h = '<div class="card result">';
+  h += '<div class="trophy">' + emoji + '</div>';
+  h += '<h2 style="margin:8px 0 4px;font-size:30px;color:var(--pr)">' + heading + '</h2>';
+  h += '<div class="score-pill">' + ok + ' / ' + pool.length + '</div>';
+  h += '<p style="margin:0 0 8px;color:var(--muted);font-weight:600">réponses que tu savais</p>';
+  h += '<p style="margin:0">' + (pct >= 0.8 ? "Tu maîtrises super bien ces questions !" : pct >= 0.5 ? "Tu progresses : revois celles qui t’ont posé souci." : "Pas grave, chaque essai te fait progresser. Recommence tranquillement.") + '</p>';
+  h += '<div class="stack">';
+  if (bad.length) h += '<button class="btn-no" id="r">🔁 Revoir les ' + bad.length + ' à revoir</button>';
+  h += '<button class="btn-all" id="a">🔄 Recommencer</button>';
+  h += '<button class="btn-menu" id="m">← Retour au menu</button>';
+  h += '</div></div>';
+  app.innerHTML = h;
+
+  document.getElementById("m").onclick = home;
+  document.getElementById("a").onclick = function() { start(cur); };
+  if (bad.length) {
+    document.getElementById("r").onclick = function() { start(cur, bad); };
+  }
+}
+
+home();
+</script>
+</body>
+</html>
