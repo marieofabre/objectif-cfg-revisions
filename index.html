@@ -5,63 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Objectif CFG – Révisions</title>
 <meta name="description" content="Site de révision pour l’oral du CFG destiné aux élèves de SEGPA.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg-grad:linear-gradient(160deg,#FFF6E9 0%,#F7ECFF 52%,#E9F6FF 100%);
-  --card:#FFFFFF;
-  --tx:#1F1A24;
-  --muted:#64596D;
-  --pr:#6D28D9;
-  --pr-soft:#F3ECFF;
-  --pr-dark:#5B21B6;
-  --accent:#FF6B81;
-  --accent-soft:#FFF0F3;
-  --ok:#10B981;
-  --ok-bg:#DCFCE7;
-  --ok-tx:#065F46;
-  --no:#F59E0B;
-  --no-bg:#FEF3C7;
-  --no-tx:#92400E;
-  --shadow:0 12px 32px rgba(74,38,118,0.10),0 2px 6px rgba(74,38,118,0.06);
-  --shadow-btn:0 6px 18px rgba(109,40,217,0.25);
-  --border:rgba(109,40,217,0.12);
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg-grad:linear-gradient(160deg,#181222 0%,#221731 55%,#142230 100%);
-    --card:#261D33;
-    --tx:#F7F2FC;
-    --muted:#C2B4D1;
-    --pr:#B794F4;
-    --pr-soft:#352748;
-    --pr-dark:#D6BCFA;
-    --accent:#FF758F;
-    --accent-soft:#3D202B;
-    --ok:#34D399;
-    --ok-bg:#143B2D;
-    --ok-tx:#D1FAE5;
-    --no:#FBBF24;
-    --no-bg:#423012;
-    --no-tx:#FEF3C7;
-    --shadow:0 14px 36px rgba(0,0,0,0.40);
-    --shadow-btn:0 6px 20px rgba(0,0,0,0.35);
-    --border:rgba(255,255,255,0.08);
+
+:root {
+  --bg: #FFF7EB;
+  --bg2: #F3E8FF;
+  --card: #FFFFFF;
+  --tx: #1D1726;
+  --muted: #5C526B;
+  --pr: #6D28D9;
+  --pr-dark: #4C1D95;
+  --pr-soft: #F3E8FF;
+  --pink: #DB2777;
+  --pink-soft: #FCE7F3;
+  --ok-bg: #DCFCE7;
+  --ok-tx: #14532D;
+  --ok-bd: #16A34A;
+  --no-bg: #FEF3C7;
+  --no-tx: #78350F;
+  --no-bd: #D97706;
+  --bd: #E2D9F3;
+  --shadow: 0 10px 28px rgba(76, 29, 149, 0.10);
+  --font: 'Lexend', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171121;
+    --bg2: #241936;
+    --card: #231A33;
+    --tx: #F7F2FF;
+    --muted: #C4B5FD;
+    --pr: #C084FC;
+    --pr-dark: #E9D5FF;
+    --pr-soft: #33234D;
+    --pink: #F472B6;
+    --pink-soft: #3F1D32;
+    --ok-bg: #143A26;
+    --ok-tx: #DCFCE7;
+    --ok-bd: #22C55E;
+    --no-bg: #3F2C0E;
+    --no-tx: #FEF3C7;
+    --no-bd: #F59E0B;
+    --bd: #3B2B56;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
-:root[data-theme="dark"]{
-  --bg-grad:linear-gradient(160deg,#181222 0%,#221731 55%,#142230 100%);
-  --card:#261D33;
-  --tx:#F7F2FC;
-  --muted:#C2B4D1;
-  --pr:#B794F4;
-  --pr-soft:#352748;
-  --pr-dark:#D6BCFA;
-  --accent:#FF758F;
-  --accent-soft:#3D202B;
-  --ok:#34D399;
-  --ok-bg:#143B2D;
-  --ok-tx:#D1FAE5;
-  --
+
+:root[data-theme="dark"] {
+  --bg: #171121;
+  --bg2: #241936;
+  --card: #231A33;
+  --tx: #F7F2FF;
+  --muted: #C4B5FD;
+  --pr: #C084FC;
+  --pr-dark: #E9D5FF;
+  --pr-soft: #33234D;
+  --pink: #F472B6;
+  --pink-soft: #3F1D32;
+  --ok-bg: #143A26;
+  --ok-tx: #DCFCE7;
+  --ok-bd: #22C55E;
+  --no-bg: #3F2C0E;
+  --no-tx: #FEF3C7;
+  --no-bd: #F59E0B;
+  --bd: #3B2B56;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--tx);
+  background-color: var(--bg);
+  background-image: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 16px 56px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  background: linear-gradient(135deg, #6D28D9 0%, #9333EA 55%, #DB2777 100%);
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 30px rgba(109, 40, 217, 0.25);
+  margin-bottom: 18px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: var(--font);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 17px;
+  color: #FFFFFF;
+  opacity: 0.95;
+  font-family: var(--font);
+}
+
+button {
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  border-radius: 18px;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 4px solid var(--pr);
+  outline-offset: 2px;
+}
+
+.themes {
+  display: grid;
+  gap: 12px;
+}
+
+.btn-all {
+  width: 100%;
+  background: linear-gradient(135deg, #6D28D9, #9333EA);
+  color: #FFFFFF;
+  font-size: 20px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.25);
+}
+
+.btn-theme {
+  width: 100%;
+  background: var(--card);
+  color: var(--tx);
+  border-color: var(--bd);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 18px;
+}
+
+.btn-theme:hover {
+  border-color: var(--pr);
+  transform: translateY(-2px);
+}
+
+.theme-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-emoji {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--pr-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.theme-count {
+  background: var(--pr-soft);
+  color: var(--pr);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: var(--card);
+  color: var(--pr);
+  border-color: var(--bd);
+  margin-top: 6px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-menu {
+  background: var(--card);
+  color: var(--pr);
+  border-color: var(--bd);
+  min-height: 46
