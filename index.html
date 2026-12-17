@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,291 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Objectif CFG – Révisions</title>
 <meta name="description" content="Site de révision pour l’oral du CFG destiné aux élèves de SEGPA.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---bg:#FFF8EA;--card:#FFFFFF;--tx:#1A1A1A;--pr:#5A2A5C;
---tint:#F1E6F2;--okb:#B9E6C3;--okt:#14532D;
---nob:#FFD99A;--not:#7A3E00;
+  --bg-grad:linear-gradient(160deg,#FFF6E9 0%,#F7ECFF 52%,#E9F6FF 100%);
+  --card:#FFFFFF;
+  --tx:#1F1A24;
+  --muted:#64596D;
+  --pr:#6D28D9;
+  --pr-soft:#F3ECFF;
+  --pr-dark:#5B21B6;
+  --accent:#FF6B81;
+  --accent-soft:#FFF0F3;
+  --ok:#10B981;
+  --ok-bg:#DCFCE7;
+  --ok-tx:#065F46;
+  --no:#F59E0B;
+  --no-bg:#FEF3C7;
+  --no-tx:#92400E;
+  --shadow:0 12px 32px rgba(74,38,118,0.10),0 2px 6px rgba(74,38,118,0.06);
+  --shadow-btn:0 6px 18px rgba(109,40,217,0.25);
+  --border:rgba(109,40,217,0.12);
 }
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){
---bg:#1E1420;--card:#2B1D2D;--tx:#F5EBF6;--pr:#E2B6E5;
---tint:#3A2A3C;--okb:#1F5A36;--okt:#E3F7E9;
---nob:#7A4A0F;--not:#FFF0D6;
-}}
-:root[data-theme="dark]{
---bg:#1E1420;--card:#2B1D2D;--tx:#F5EBF6;--pr:#E2B6E5;
---tint:#3A2A3C;--okb:#1F5A36;--okt:#E3F7E9;
---nob:#7A4A0F;--not:#FFF0D6;
+  :root:not([data-theme="light"]){
+    --bg-grad:linear-gradient(160deg,#181222 0%,#221731 55%,#142230 100%);
+    --card:#261D33;
+    --tx:#F7F2FC;
+    --muted:#C2B4D1;
+    --pr:#B794F4;
+    --pr-soft:#352748;
+    --pr-dark:#D6BCFA;
+    --accent:#FF758F;
+    --accent-soft:#3D202B;
+    --ok:#34D399;
+    --ok-bg:#143B2D;
+    --ok-tx:#D1FAE5;
+    --no:#FBBF24;
+    --no-bg:#423012;
+    --no-tx:#FEF3C7;
+    --shadow:0 14px 36px rgba(0,0,0,0.40);
+    --shadow-btn:0 6px 20px rgba(0,0,0,0.35);
+    --border:rgba(255,255,255,0.08);
+  }
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-margin:0;background:var(--bg);color:var(--tx);
-font-family:'Lexend',Arial,sans-serif;font-size:20px;line-height:1.4;
-}
-main{width:100%;max-width:820px;margin:0 auto;padding:28px 20px 48px}
-h1{margin:0 0 6px;font-size:clamp(34px,7vw,54px);line-height:1.1;color:var(--pr)}
-p.sub{margin:0 0 24px;font-size:22px}
-.themes{display:grid;gap:12px}
-button{
-font:inherit;cursor:pointer;border:0;border-radius:20px;
-min-height:56px;padding:12px 22px;font-weight:600;
-}
-button:focus-visible{outline:4px solid var(--tx);outline-offset:3px}
-.th{
-background:var(--card);color:var(--tx);border:3px solid var(--pr);
-display:flex;justify-content:space-between;align-items:center;
-text-align:left;font-size:22px;width:100%;
-}
-.th b{background:var(--pr);color:var(--bg);border-radius:999px;padding:2px 14px;font-size:18px}
-.all{background:var(--pr);color:var(--bg);font-size:24px;width:100%}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}
-.menu{background:var(--tint);color:var(--pr);min-height:48px}
-.prog{height:12px;border-radius:6px;background:var(--tint);margin-bottom:18px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--pr)}
-.card{background:var(--card);border-radius:28px;padding:26px 24px;box-shadow:0 3px 0 var(--tint)}
-.tag{display:inline-block;background:var(--tint);color:var(--pr);border-radius:999px;padding:2px 14px;font-size:18px;font-weight:600;margin-bottom:12px}
-.q{font-size:clamp(26px,5vw,34px);font-weight:700;line-height:1.25;margin:0}
-.a{margin-top:20px;padding:18px 20px;border-radius:20px;background:var(--tint);font-size:24px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.show{width:100%;margin-top:22px;background:var(--pr);color:var(--bg);font-size:24px}
-.ok{background:var(--okb);color:var(--okt)}
-.no{background:var(--nob);color:var(--not)}
-.score{font-size:64px;font-weight:700;color:var(--pr);margin:6px 0}
-.stack{display:grid;gap:12px;margin-top:20px}
-.stack button{width:100%}
-#fiches{width:100%;margin-top:16px}
-@keyframes pop{
-0%{transform:scale(.3) rotate(-20deg);opacity:0}
-70%{transform:scale(1.2) rotate(8deg)}
-100%{transform:scale(1);opacity:1}
-}
-.celebrate{font-size:64px;animation:pop .7s ease-out}
-.result{animation:pop .45s ease-out}
-@media (max-width:600px){
-body{font-size:18px}
-main{padding:20px 14px 36px}
-h1{font-size:36px}
-p.sub{font-size:18px}
-.card{padding:20px 16px;border-radius:22px}
-.q{font-size:26px}
-.a{font-size:20px;padding:16px}
-.row{grid-template-columns:1fr;gap:10px}
-button{width:100%;min-height:58px;font-size:18px;padding:14px 16px;border-radius:16px}
-.th{font-size:19px}
-.all,.show{font-size:20px}
-.bar{flex-wrap:wrap}
-.score{font-size:54px}
-.tag{font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){
-*{transition:none!important;animation:none!important}
-}
-</style>
-</head>
-
-<body>
-<main id="app"></main>
-
-<script>
-var D=[
-["Orientation","Quels sont les 3 lieux de formation possibles après la 3ème ?","Le lycée professionnel et le CFA (centre de formation d’apprentis)."],
-["Orientation","Que veut dire SEGPA ?","Section d’enseignement général et professionnel adapté."],
-["Orientation","Qu’est-ce que le CFG ?","Le certificat de formation générale : un examen que les élèves passent en fin de 3ème."],
-["Orientation","Que veut dire CAP ?","Certificat d’aptitude professionnelle."],
-["Orientation","Qu’est-ce qu’un CFA ?","Un centre de formation d’apprentis. On y prépare un diplôme en alternant les périodes de formation au CFA et le travail en entreprise."],
-["Orientation","Que signe-t-on quand on commence un apprentissage ?","Un contrat d’apprentissage."],
-["Orientation","Comment appelle-t-on une personne qui a signé un contrat d’apprentissage ?","Un apprenti ou une apprentie."],
-["Orientation","Quels sont les avantages et les particularités de l’apprentissage ?","J’ai le statut d’apprenti(e) salarié(e), je suis rémunéré(e), j’ai 5 semaines de congés payés par an et je partage mon temps entre l’entreprise et le CFA."],
-["Orientation","Combien de semaines de vacances a un lycéen ?","Environ 16 semaines de vacances scolaires par an."],
-["Orientation","Qu’est-ce qu’une convention de stage ?","C’est le document obligatoire qui fixe les conditions du stage. Elle est signée par le stagiaire, son responsable légal, le collège et l’entreprise."],
-["Orientation","Dans quel établissement peux-tu faire la formation que tu souhaites ?","Je peux préparer un CAP en lycée professionnel ou en CFA, selon la formation et le métier choisis."],
-["Orientation","Quelles sont les différences entre la formation en lycée professionnel et en CFA ?","Au lycée professionnel, j’ai le statut scolaire, des cours au lycée et des périodes de stage. En CFA, j’ai le statut d’apprenti : je partage mon temps entre le CFA et l’entreprise, je suis salarié et j’ai des congés payés."],
-["Orientation","Quel statut a un élève de 3ème ?","Il a le statut de collégien, avec un statut scolaire."],
-["Orientation","Quel est le rôle des stages de 3ème ?","Ils permettent de découvrir un métier et le monde professionnel, de consolider ses connaissances et de confirmer ses choix d’orientation."],
-["Orientation","Quel est le document qui lie le stagiaire, le collège et l’entreprise ?","La convention de stage."],
-["Orientation","Qui signe la convention de stage ?","Le responsable légal, le chef d’établissement, l’élève et le responsable de l’entreprise."],
-["Orientation","Quelles sont les obligations du stagiaire ?","Respecter le règlement intérieur de l’entreprise, les règles d’hygiène et de sécurité, arriver à l’heure et effectuer le travail demandé."],
-["Orientation","Quels sont les moyens de contacter une entreprise pour trouver un stage ?","Téléphoner, se présenter directement à l’accueil ou envoyer une lettre/un mail."],
-["Orientation","Comment as-tu trouvé tes stages ?","Réponse personnelle : expliquer les démarches faites (recherches d’entreprises, appels, déplacements, présentation, rendez-vous…)."],
-["Orientation","Raconte une journée de stage.","Réponse personnelle : dire où tu étais, à quelle heure tu arrivais, les tâches réalisées, les personnes rencontrées et ce que tu as appris."],
-["Orientation","Raconte un projet réalisé en atelier.","Réponse personnelle : présenter le projet, les étapes, les outils ou matériaux utilisés, les règles de sécurité, les difficultés et le résultat."],
-["Orientation","Quelles règles de sécurité faut-il respecter en atelier ?","Écouter les consignes, porter les équipements de protection adaptés, attacher les cheveux si besoin, utiliser correctement les outils et machines, garder son espace rangé et prévenir l’adulte en cas de problème."],
-["Contrats et travail","Quels sont les différents contrats de travail ?","Le CDI (contrat à durée indéterminée), le CDD (contrat à durée déterminée) et le contrat d’apprentissage."],
-["Contrats et travail","Quelle est la différence entre un CDI et un CDD ?","Un CDI n’a pas de date de fin prévue. Un CDD est conclu pour une durée limitée et prévoit une date de fin ou un terme."],
-["Contrats et travail","À quoi sert un contrat de travail ?","Il précise les conditions de travail et les droits et devoirs du salarié et de l’employeur."],
-["Contrats et travail","Quels sont les droits et les devoirs dans un contrat de travail ?","Le salarié a droit notamment à un salaire, au respect de ses horaires et à la sécurité. Il doit respecter les horaires, les consignes, le règlement et effectuer le travail demandé. L’employeur doit payer le salaire, protéger la santé et la sécurité et respecter le contrat."],
-["Contrats et travail","Que sais-tu du contrat d’apprentissage ?","C’est un contrat de travail qui permet de préparer un diplôme en alternant la formation en CFA et le travail en entreprise. L’apprenti est salarié, reçoit un salaire et bénéficie de congés payés."],
-["Contrats et travail","Qu’est-ce que le SMIC ?","Le salaire minimum interprofessionnel de croissance : c’est le salaire minimum légal. Un employeur ne peut généralement pas payer un salarié majeur moins que le SMIC."],
-["Contrats et travail","Quel est le montant du SMIC en France ?","Au 1er décembre 2026, le SMIC est de 12,51 € brut de l’heure, soit 1 897,35 € brut par mois pour 35 heures par semaine. Le montant évolue régulièrement."],
-["Contrats et travail","Quel salaire est le plus élevé : le brut ou le net ?","Le salaire brut est plus élevé. Le salaire net est ce que le salarié reçoit après déduction des cotisations."],
-["Contrats et travail","À quoi servent les cotisations prélevées sur le salaire ?","Elles financent notamment la protection sociale : maladie, retraite, chômage et autres prestations."],
-["Contrats et travail","Qu’est-ce que le travail « au noir » ?","C’est un travail qui n’est pas déclaré. Il est illégal et prive le salarié de protections."],
-["Contrats et travail","Que faut-il faire en cas d’accident du travail ?","Prévenir rapidement l’employeur, faire constater ses blessures par un médecin et suivre les démarches de déclaration. L’accident peut ouvrir droit à une prise en charge et à des indemnités."],
-["Contrats et travail","Combien de semaines de congés a un apprenti ?","En principe, 5 semaines de congés payés par an."],
-["Chercher un emploi","Quels sont les 2 documents utiles pour chercher un emploi ?","Un CV et une lettre de motivation."],
-["Chercher un emploi","Qu’est-ce qu’un CV ?","Le curriculum vitae : un document qui présente le parcours scolaire, les expériences (stages), les compétences, les qualités et les loisirs."],
-["Chercher un emploi","Quelles informations trouve-t-on dans un CV ?","Le nom, le prénom, l’âge ou les informations personnelles utiles, les stages et expériences, les diplômes, les qualités et les loisirs."],
-["Chercher un emploi","À quoi sert une lettre de motivation ?","Elle explique pourquoi je souhaite ce poste ou cette formation et met en avant mes qualités, mes compétences et ma motivation."],
-["Chercher un emploi","Comment as-tu cherché ton stage ?","Réponse personnelle : j’ai recherché des entreprises, pris contact, demandé un rendez-vous, préparé ma présentation et rencontré l’entreprise."],
-["Citoyenneté","À quel âge est-on majeur en France ?","À 18 ans."],
-["Citoyenneté","Qu’est-ce qui change à 18 ans ?","À 18 ans, je deviens majeur. Je peux voter, signer des contrats et prendre mes décisions moi-même."],
-["Citoyenneté","Que signifie « suffrage universel » ?","Le droit de vote est accordé à tous les citoyens qui remplissent les conditions prévues par la loi."],
-["Citoyenneté","À quoi sert la carte Vitale ?","Elle permet de justifier ses droits à l’Assurance maladie et facilite le remboursement des soins."],
-["Citoyenneté","À quoi sert la Sécurité sociale ?","Elle protège les personnes contre certains risques de la vie et prend en charge une partie des frais de santé."],
-["Citoyenneté","Quelles sont les valeurs de la République française ?","La liberté, l’égalité et la fraternité."],
-["Citoyenneté","Donne un exemple de liberté.","La liberté d’expression : je peux donner mon opinion et dire ce que je pense, dans le respect des autres."],
-["Citoyenneté","Donne un exemple d’égalité.","Par exemple, les filles et les garçons ont les mêmes droits et doivent pouvoir accéder aux mêmes possibilités."],
-["Citoyenneté","Donne un exemple de fraternité.","Par exemple, aider un camarade en difficulté ou faire preuve de solidarité."],
-["Citoyenneté","Qu’est-ce que la laïcité ?","La laïcité garantit la liberté de conscience : chacun est libre de croire, de ne pas croire ou de changer de conviction. L’État et les services publics sont neutres à l’égard des religions et chacun respecte la liberté des autres."],
-["Citoyenneté","Quels sont les symboles de la République française ?","La devise « Liberté, Égalité, Fraternité », le drapeau bleu-blanc-rouge, l’hymne national (La Marseillaise) et Marianne. La fête nationale est le 14 juillet."],
-["Citoyenneté","Quel est le système politique de la France ?","Une République démocratique : les citoyens élisent leurs représentants et le pouvoir s’exerce dans le cadre des institutions."],
-["Mon oral","Présente-toi.","Réponse personnelle : nom, prénom, âge, collège et langues parlées. Parle lentement et regarde le jury."],
-["Mon oral","Quelles règles de politesse faut-il respecter à l’oral ?","Attendre son tour, dire bonjour, merci et au revoir, respecter le temps de parole et parler correctement au jury."],
-["Mon oral","Raconte une journée de stage.","Réponse personnelle : je partais à… J’arrivais à… Je commençais par… Puis… Enfin… Je rentrais à…"],
-["Mon oral","Quelles règles d’hygiène et de sécurité as-tu respectées en stage, et pourquoi ?","Réponse personnelle : me laver les mains, porter une tenue ou un équipement adapté… pour éviter les accidents et protéger ma santé."],
-["Mon oral","Qu’as-tu appris grâce à tes stages ?","Réponse personnelle : grâce à mes stages, j’ai appris… J’ai découvert… Je sais maintenant…"],
-["Mon oral","Quelles qualités faut-il pour le métier que tu as choisi ?","Réponse personnelle : être patient, minutieux, organisé, dynamique, savoir travailler en équipe…"],
-["Mon oral","Que feras-tu l’année prochaine ?","Réponse personnelle, au futur : « L’année prochaine, je ferai un CAP… au lycée professionnel / en CFA… car… »"],
-["Mon oral","Quels sont tes points forts et ce que tu dois améliorer ?","Réponse personnelle : « Mes points forts sont… Je dois encore améliorer… »"],
-["Mon oral","Quels sont tes centres d’intérêt ?","Réponse personnelle : parler de ce que tu aimes faire en dehors de l’école et expliquer pourquoi."],
-["Mon oral","Comment as-tu fait des recherches sur ton projet d’orientation ?","Réponse personnelle : parler des recherches sur Internet, au CDI, dans des brochures, auprès des enseignants, de la famille ou de professionnels."]
-];
-
-var app=document.getElementById("app"),pool=[],i=0,seen=false,ok=0,bad=[],cur="";
-
-function sh(a){
-a=a.slice();
-for(var k=a.length-1;k>0;k--){
-var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;
-}
-return a;
-}
-
-function themes(){
-var o={};
-D.forEach(function(d){o[d[0]]=(o[d[0]]||0)+1});
-return o;
-}
-
-function home(){
-var t=themes();
-var h='<h1>Objectif CFG</h1><p class="sub">Choisis un thème pour réviser l’oral. Lis la question, réponds à voix haute, puis vérifie.</p><div class="themes">';
-h+='<button class="all" data-t="">Tout réviser ('+D.length+' questions)</button>';
-Object.keys(t).forEach(function(k){
-h+='<button class="th" data-t="'+k+'"><span>'+k+'</span><b>'+t[k]+'</b></button>';
-});
-h+='<button class="menu" id="fiches">Télécharger les fiches de révision</button>';
-app.innerHTML=h+'</div>';
-
-app.querySelectorAll("button[data-t]").forEach(function(b){
-b.onclick=function(){start(b.getAttribute("data-t"))};
-});
-document.getElementById("fiches").onclick=ficheMenu;
-}
-
-function ficheMenu(){
-var cats=Object.keys(themes());
-var h='<div class="card"><h1>Fiches de révision</h1><p>Choisis une catégorie pour télécharger une fiche imprimable.</p><div class="stack">';
-cats.forEach(function(c){
-h+='<button class="th" data-f="'+c+'">'+c+' — télécharger</button>';
-});
-h+='<button class="all" id="fa">Toutes les fiches</button><button class="menu" id="fm">Retour au menu</button></div></div>';
-app.innerHTML=h;
-
-app.querySelectorAll("[data-f]").forEach(function(b){
-b.onclick=function(){downloadFiche(b.getAttribute("data-f"))};
-});
-document.getElementById("fa").onclick=function(){downloadFiche("")};
-document.getElementById("fm").onclick=home;
-}
-
-function downloadFiche(theme){
-var data=D.filter(function(d){return !theme||d[0]===theme});
-var title=theme||"Toutes les catégories";
-var content='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche CFG - '+title+'</title><style>body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;color:#222}h1{color:#5A2A5C}h2{color:#5A2A5C;border-bottom:1px solid #ddd}article{break-inside:avoid;margin:18px 0}strong{display:block;font-size:1.1em}p{margin:6px 0}@media print{body{margin:10mm}}</style></head><body><h1>Objectif CFG — Fiche de révision</h1><h2>'+title+'</h2>';
-
-data.forEach(function(d){
-content+='<article><strong>Question : '+d[1]+'</strong><p><b>Réponse :</b> '+d[2]+'</p></article>';
-});
-content+='</body></html>';
-
-var blob=new Blob([content],{type:"text/html;charset=utf-8"});
-var url=URL.createObjectURL(blob);
-var a=document.createElement("a");
-a.href=url;
-a.download="Fiche-CFG-"+title.replace(/[^a-z0-9]/gi,"-")+".html";
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(function(){URL.revokeObjectURL(url)},1000);
-}
-
-function start(t,list){
-cur=t;
-pool=sh(list||D.filter(function(d){return !t||d[0]===t}));
-i=0;ok=0;bad=[];seen=false;
-card();
-}
-
-function card(){
-if(i>=pool.length)return end();
-
-var d=pool[i];
-var h='<div class="bar"><button class="menu" id="m">Menu</button><span>'+(i+1)+' / '+pool.length+'</span></div>';
-h+='<div class="prog"><i style="width:'+(i/pool.length*100)+'%"></i></div>';
-h+='<div class="card"><span class="tag">'+d[0]+'</span><p class="q">'+d[1]+'</p>';
-
-if(seen){
-h+='<div class="a">'+d[2]+'</div><div class="row"><button class="ok" id="y">Je savais</button><button class="no" id="n">À revoir</button></div>';
-}else{
-h+='<button class="show" id="s">Voir la réponse</button>';
-}
-
-h+='<button class="menu" id="fiches">Télécharger les fiches de révision</button>';
-app.innerHTML=h+'</div>';
-
-document.getElementById("m").onclick=home;
-document.getElementById("fiches").onclick=ficheMenu;
-
-if(seen){
-document.getElementById("y").onclick=function(){ok++;next()};
-document.getElementById("n").onclick=function(){bad.push(d);next()};
-}else{
-document.getElementById("s").onclick=function(){seen=true;card()};
-}
-}
-
-function next(){
-i++;
-seen=false;
-card();
-}
-
-function end(){
-var pct=pool.length?ok/pool.length:0;
-var heading=pct>=0.8?"Excellent !":pct>=0.5?"Très bien, continue !":"On s’entraîne encore !";
-var emoji=pct>=0.8?"🎉":pct>=0.5?"👏":"💪";
-
-var h='<div class="card result" style="text-align:center"><div class="celebrate">'+emoji+'</div><h1>'+heading+'</h1><div class="score">'+ok+' / '+pool.length+'</div><p>réponses que tu savais</p>';
-h+='<p>'+(pct>=0.8?"Tu maîtrises bien ces questions !":pct>=0.5?"Tu progresses : revois les questions difficiles.":"Pas grave, la révision aide à progresser. Recommence tranquillement.")+'</p><div class="stack">';
-
-if(bad.length)h+='<button class="no" id="r">Revoir les '+bad.length+' à revoir</button>';
-h+='<button class="ok" id="a">Recommencer</button><button class="menu" id="m">Menu</button></div></div>';
-
-app.innerHTML=h;
-document.getElementById("m").onclick=home;
-document.getElementById("a").onclick=function(){start(cur)};
-if(bad.length){
-document.getElementById("r").onclick=function(){start(cur,bad)};
-}
-}
-
-home();
-</script>
-</body>
-</html>
-
+:root[data-theme="dark"]{
+  --bg-grad:linear-gradient(160deg,#181222 0%,#221731 55%,#142230 100%);
+  --card:#261D33;
+  --tx:#F7F2FC;
+  --muted:#C2B4D1;
+  --pr:#B794F4;
+  --pr-soft:#352748;
+  --pr-dark:#D6BCFA;
+  --accent:#FF758F;
+  --accent-soft:#3D202B;
+  --ok:#34D399;
+  --ok-bg:#143B2D;
+  --ok-tx:#D1FAE5;
+  --
