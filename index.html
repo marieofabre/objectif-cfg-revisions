@@ -334,9 +334,19 @@ button:focus-visible {
   border-color: var(--pr);
 }
 
+.answer-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.answer-modes.single {
+  grid-template-columns: 1fr;
+}
+
 .btn-mic {
   width: 100%;
-  margin-top: 16px;
   background: var(--pink-soft);
   color: var(--pink);
   border-color: var(--pink);
@@ -344,12 +354,55 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-size: 16px;
+  padding: 10px 14px;
 }
 
 .btn-mic.listening {
   background: var(--pink);
   color: #FFFFFF;
   animation: pulse 1.2s infinite;
+}
+
+.btn-write {
+  width: 100%;
+  background: var(--pr-soft);
+  color: var(--pr);
+  border-color: var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  padding: 10px 14px;
+}
+
+.btn-write.active {
+  background: var(--pr);
+  color: #FFFFFF;
+  border-color: var(--pr);
+}
+
+.write-area {
+  margin-top: 12px;
+}
+
+.write-area textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--pr);
+  background: var(--card);
+  color: var(--tx);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.write-area textarea:focus {
+  outline: 3px solid rgba(109, 40, 217, 0.25);
 }
 
 .mic-status {
@@ -501,7 +554,8 @@ button:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .choice-row {
+  .choice-row,
+  .answer-modes {
     grid-template-columns: 1fr;
   }
 }
@@ -598,9 +652,9 @@ var app = document.getElementById("app");
 var pool = [], i = 0, seen = false, ok = 0, bad = [], cur = "";
 var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 var recognition = null, isListening = false, transcript = "";
+var writingOpen = false, writtenAnswer = "";
 var speakingKey = "";
 
-/* Lecture à voix haute (SpeechSynthesis) */
 function stopSpeech() {
   if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -648,7 +702,6 @@ function updateSpeechButtons() {
   });
 }
 
-/* Confettis */
 var canvas = document.getElementById("confetti");
 var ctx = canvas.getContext("2d");
 var parts = [], animId = null;
@@ -747,7 +800,7 @@ function home() {
   var h = '<div class="hero">';
   h += '<div class="hero-tag">🎓 Oral du CFG • SEGPA</div>';
   h += '<h1>Objectif CFG</h1>';
-  h += '<p>Choisis un thème pour réviser l’oral. Écoute la question, réponds à voix haute ou au micro, puis vérifie.</p>';
+  h += '<p>Choisis un thème pour réviser l’oral. Écoute la question, réponds au micro ou par écrit, puis vérifie.</p>';
   h += '</div>';
   h += '<div class="themes">';
   h += '<button class="btn-all" data-t="">🚀 Tout réviser (' + D.length + ' questions)</button>';
@@ -823,7 +876,16 @@ function start(t, list) {
   bad = [];
   seen = false;
   transcript = "";
+  writingOpen = false;
+  writtenAnswer = "";
   card();
+}
+
+function getCombinedAnswer() {
+  var partsText = [];
+  if (writtenAnswer.trim()) partsText.push(writtenAnswer.trim());
+  if (transcript.trim()) partsText.push(transcript.trim());
+  return partsText.join(" — ");
 }
 
 function card() {
@@ -832,6 +894,7 @@ function card() {
   var d = pool[i];
   var ic = ICONS[d[0]] || "📘";
   var pct = (i / pool.length) * 100;
+  var combined = getCombinedAnswer();
 
   var h = '<div class="bar">';
   h += '<button class="btn-menu" id="m">← Menu</button>';
@@ -849,26 +912,43 @@ function card() {
   }
   h += '</div>';
 
-  if (transcript) {
-    h += '<div class="my-box"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out">' + escapeHtml(transcript) + '</span></div>';
-  } else {
-    h += '<div class="my-box" id="my-box" style="display:none"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out"></span></div>';
+  if (seen && combined) {
+    h += '<div class="my-box"><strong>✍️ Ta réponse :</strong><span>' + escapeHtml(combined) + '</span></div>';
   }
 
-  if (seen) {
+  if (!seen) {
+    h += '<div class="answer-modes' + (SpeechRec ? '' : ' single') + '">';
+    if (SpeechRec) {
+      h += '<button type="button" class="btn-mic" id="mic"><span>🎤</span><span id="mic-label">Parler au micro</span></button>';
+    }
+    h += '<button type="button" class="btn-write' + (writingOpen ? ' active' : '') + '" id="write-toggle"><span>⌨️</span><span>' + (writingOpen ? 'Masquer l’écrit' : 'Écrire ma réponse') + '</span></button>';
+    h += '</div>';
+
+    if (!SpeechRec) {
+      h += '<div class="mic-status">Dictée micro non disponible sur ce navigateur — tu peux écrire ta réponse.</div>';
+    } else {
+      h += '<div class="mic-status" id="mic-status"></div>';
+    }
+
+    if (writingOpen) {
+      h += '<div class="write-area">';
+      h += '<textarea id="write-input" placeholder="Écris ta réponse ici...">' + escapeHtml(writtenAnswer) + '</textarea>';
+      h += '</div>';
+    }
+
+    if (transcript) {
+      h += '<div class="my-box"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out">' + escapeHtml(transcript) + '</span></div>';
+    } else {
+      h += '<div class="my-box" id="my-box" style="display:none"><strong>🎤 Ce que tu as dit :</strong><span id="tx-out"></span></div>';
+    }
+
+    h += '<button type="button" class="btn-show" id="s">👀 Voir la réponse</button>';
+  } else {
     h += '<div class="ans-box"><span class="ans-label">💡 Réponse attendue</span>' + d[2] + '</div>';
     h += '<div class="choice-row">';
     h += '<button class="btn-ok" id="y">✅ Je savais</button>';
     h += '<button class="btn-no" id="n">🔁 À revoir</button>';
     h += '</div>';
-  } else {
-    if (SpeechRec) {
-      h += '<button type="button" class="btn-mic" id="mic"><span>🎤</span><span id="mic-label">Répondre au micro</span></button>';
-      h += '<div class="mic-status" id="mic-status"></div>';
-    } else {
-      h += '<div class="mic-status">Dictée micro non disponible sur ce navigateur.</div>';
-    }
-    h += '<button type="button" class="btn-show" id="s">👀 Voir la réponse</button>';
   }
 
   h += '</div>';
@@ -901,126 +981,18 @@ function card() {
   } else {
     var micBtn = document.getElementById("mic");
     if (micBtn) micBtn.onclick = toggleMic;
-    document.getElementById("s").onclick = function() {
-      stopMic();
-      stopSpeech();
-      seen = true;
-      card();
-    };
-  }
-}
 
-function toggleMic() {
-  if (!SpeechRec) return;
-  stopSpeech();
-  var btn = document.getElementById("mic");
-  var label = document.getElementById("mic-label");
-  var status = document.getElementById("mic-status");
-  var box = document.getElementById("my-box");
-  var out = document.getElementById("tx-out");
+    var writeBtn = document.getElementById("write-toggle");
+    if (writeBtn) {
+      writeBtn.onclick = function() {
+        writingOpen = !writingOpen;
+        card();
+        if (writingOpen) {
+          var ta = document.getElementById("write-input");
+          if (ta) ta.focus();
+        }
+      };
+    }
 
-  if (isListening) {
-    stopMic();
-    if (btn) btn.classList.remove("listening");
-    if (label) label.textContent = "Répondre au micro";
-    if (status) status.textContent = "Enregistrement arrêté.";
-    return;
-  }
-
-  try {
-    recognition = new SpeechRec();
-    recognition.lang = "fr-FR";
-    recognition.continuous = true;
-    recognition.interimResults = true;
-
-    recognition.onstart = function() {
-      isListening = true;
-      transcript = "";
-      if (btn) btn.classList.add("listening");
-      if (label) label.textContent = "Arrêter le micro";
-      if (status) status.textContent = "Je t’écoute… parle tranquillement.";
-      if (box) box.style.display = "block";
-      if (out) out.textContent = "";
-    };
-
-    recognition.onresult = function(e) {
-      var txt = "";
-      for (var k = 0; k < e.results.length; k++) {
-        txt += e.results[k][0].transcript + " ";
-      }
-      transcript = txt.trim();
-      if (box) box.style.display = "block";
-      if (out) out.textContent = transcript;
-    };
-
-    recognition.onerror = function(e) {
-      isListening = false;
-      if (btn) btn.classList.remove("listening");
-      if (label) label.textContent = "Répondre au micro";
-      if (status) {
-        status.textContent = e.error === "not-allowed"
-          ? "Autorise l’accès au micro dans ton navigateur."
-          : "Impossible d’écouter. Réessaie.";
-      }
-    };
-
-    recognition.onend = function() {
-      isListening = false;
-      if (btn) btn.classList.remove("listening");
-      if (label) label.textContent = "Répondre au micro";
-      if (status && !status.textContent.includes("Autorise") && !status.textContent.includes("Impossible")) {
-        status.textContent = transcript ? "Terminé ! Compare ta réponse." : "Aucune voix détectée.";
-      }
-    };
-
-    recognition.start();
-  } catch (err) {
-    if (status) status.textContent = "Erreur de démarrage du micro.";
-  }
-}
-
-function escapeHtml(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function next() {
-  stopMic();
-  stopSpeech();
-  i++;
-  seen = false;
-  transcript = "";
-  card();
-}
-
-function end() {
-  stopMic();
-  stopSpeech();
-  var pct = pool.length ? ok / pool.length : 0;
-  var heading = pct >= 0.8 ? "Excellent !" : pct >= 0.5 ? "Très bien, continue !" : "On s’entraîne encore !";
-  var emoji = pct >= 0.8 ? "🏆" : pct >= 0.5 ? "🎉" : "💪";
-  if (pct >= 0.5) fireConfetti(pct >= 0.8 ? 85 : 45);
-
-  var h = '<div class="card result">';
-  h += '<div class="trophy">' + emoji + '</div>';
-  h += '<h2 style="margin:8px 0 4px;font-size:30px;color:var(--pr)">' + heading + '</h2>';
-  h += '<div class="score-pill">' + ok + ' / ' + pool.length + '</div>';
-  h += '<p style="margin:0 0 8px;color:var(--muted);font-weight:600">réponses que tu savais</p>';
-  h += '<p style="margin:0">' + (pct >= 0.8 ? "Tu maîtrises super bien ces questions !" : pct >= 0.5 ? "Tu progresses : revois celles qui t’ont posé souci." : "Pas grave, chaque essai te fait progresser. Recommence tranquillement.") + '</p>';
-  h += '<div class="stack">';
-  if (bad.length) h += '<button class="btn-no" id="r">🔁 Revoir les ' + bad.length + ' à revoir</button>';
-  h += '<button class="btn-all" id="a">🔄 Recommencer</button>';
-  h += '<button class="btn-menu" id="m">← Retour au menu</button>';
-  h += '</div></div>';
-  app.innerHTML = h;
-
-  document.getElementById("m").onclick = home;
-  document.getElementById("a").onclick = function() { start(cur); };
-  if (bad.length) {
-    document.getElementById("r").onclick = function() { start(cur, bad); };
-  }
-}
-
-home();
-</script>
-</body>
-</html>
+    var writeInput = document.getElementById("write-input");
+    if (writeInput)
