@@ -334,22 +334,19 @@ button:focus-visible {
   border-color: var(--pr);
 }
 
-.reply-zone {
+.write-box {
   margin-top: 18px;
 }
 
-.reply-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.write-label {
+  display: block;
   font-size: 14px;
   font-weight: 700;
   color: var(--muted);
   margin-bottom: 8px;
 }
 
-.reply-textarea {
+.write-textarea {
   width: 100%;
   min-height: 104px;
   padding: 13px 15px;
@@ -363,30 +360,23 @@ button:focus-visible {
   resize: vertical;
 }
 
-.reply-textarea:focus {
+.write-textarea:focus {
   outline: none;
   border-color: var(--pr);
   box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.16);
 }
 
-.reply-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
-}
-
 .btn-mic {
-  flex: 1 1 200px;
+  width: 100%;
+  margin-top: 12px;
   background: var(--pink-soft);
   color: var(--pink);
   border-color: var(--pink);
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   font-size: 16px;
-  min-height: 48px;
   padding: 10px 14px;
 }
 
@@ -396,18 +386,10 @@ button:focus-visible {
   animation: pulse 1.2s infinite;
 }
 
-.btn-clear {
-  background: var(--card);
-  color: var(--muted);
-  border-color: var(--bd);
-  min-height: 48px;
-  padding: 10px 14px;
-  font-size: 15px;
-}
-
 .mic-status {
   margin-top: 8px;
   min-height: 20px;
+  text-align: center;
   font-size: 15px;
   color: var(--muted);
   font-weight: 600;
@@ -450,7 +432,7 @@ button:focus-visible {
 
 .btn-show {
   width: 100%;
-  margin-top: 14px;
+  margin-top: 12px;
   background: linear-gradient(135deg, #6D28D9, #9333EA);
   color: #FFFFFF;
   font-size: 19px;
@@ -798,7 +780,7 @@ function home() {
   var h = '<div class="hero">';
   h += '<div class="hero-tag">🎓 Oral du CFG • SEGPA</div>';
   h += '<h1>Objectif CFG</h1>';
-  h += '<p>Choisis un thème pour réviser l’oral. Écoute la question, écris ou dicte ta réponse, puis vérifie.</p>';
+  h += '<p>Choisis un thème pour réviser l’oral. Écoute la question, écris ou parle au micro, puis vérifie.</p>';
   h += '</div>';
   h += '<div class="themes">';
   h += '<button class="btn-all" data-t="">🚀 Tout réviser (' + D.length + ' questions)</button>';
@@ -902,21 +884,17 @@ function card() {
   h += '</div>';
 
   if (!seen) {
-    h += '<div class="reply-zone">';
-    h += '<div class="reply-label"><span>✍️ Ta réponse (au clavier ou au micro)</span></div>';
-    h += '<textarea id="reply-box" class="reply-textarea" placeholder="Tape ta réponse ici ou appuie sur le micro pour parler...">' + escapeHtml(userReply) + '</textarea>';
-    h += '<div class="reply-actions">';
+    h += '<div class="write-box">';
+    h += '<label class="write-label" for="write-input">✍️ Écris ta réponse ici</label>';
+    h += '<textarea id="write-input" class="write-textarea" placeholder="Écris ta réponse ici...">' + escapeHtml(userReply) + '</textarea>';
+    h += '</div>';
+
     if (SpeechRec) {
-      h += '<button type="button" class="btn-mic" id="mic"><span>🎤</span><span id="mic-label">Dicter au micro</span></button>';
-    }
-    h += '<button type="button" class="btn-clear" id="clear-reply">🗑️ Effacer</button>';
-    h += '</div>';
-    if (!SpeechRec) {
-      h += '<div class="mic-status">Dictée micro non disponible sur ce navigateur — tu peux taper ta réponse au clavier.</div>';
-    } else {
+      h += '<button type="button" class="btn-mic" id="mic"><span>🎤</span><span id="mic-label">Répondre au micro</span></button>';
       h += '<div class="mic-status" id="mic-status"></div>';
+    } else {
+      h += '<div class="mic-status">Micro non disponible sur ce navigateur — écris ta réponse ci-dessus.</div>';
     }
-    h += '</div>';
 
     h += '<button type="button" class="btn-show" id="s">👀 Voir la réponse</button>';
   } else {
@@ -958,26 +936,10 @@ function card() {
       next();
     };
   } else {
-    var replyBox = document.getElementById("reply-box");
-    if (replyBox) {
-      replyBox.oninput = function() {
-        userReply = replyBox.value;
-      };
-    }
-
-    var clearBtn = document.getElementById("clear-reply");
-    if (clearBtn) {
-      clearBtn.onclick = function() {
-        stopMic();
-        userReply = "";
-        baseBeforeMic = "";
-        if (replyBox) replyBox.value = "";
-        var status = document.getElementById("mic-status");
-        var btn = document.getElementById("mic");
-        var label = document.getElementById("mic-label");
-        if (btn) btn.classList.remove("listening");
-        if (label) label.textContent = "Dicter au micro";
-        if (status) status.textContent = "";
+    var writeInput = document.getElementById("write-input");
+    if (writeInput) {
+      writeInput.oninput = function() {
+        userReply = writeInput.value;
       };
     }
 
@@ -985,7 +947,7 @@ function card() {
     if (micBtn) micBtn.onclick = toggleMic;
 
     document.getElementById("s").onclick = function() {
-      if (replyBox) userReply = replyBox.value;
+      if (writeInput) userReply = writeInput.value;
       stopMic();
       stopSpeech();
       seen = true;
@@ -1000,13 +962,13 @@ function toggleMic() {
   var btn = document.getElementById("mic");
   var label = document.getElementById("mic-label");
   var status = document.getElementById("mic-status");
-  var replyBox = document.getElementById("reply-box");
+  var writeInput = document.getElementById("write-input");
 
   if (isListening) {
     stopMic();
     if (btn) btn.classList.remove("listening");
-    if (label) label.textContent = "Dicter au micro";
-    if (status) status.textContent = "Dictée arrêtée — tu peux modifier le texte.";
+    if (label) label.textContent = "Répondre au micro";
+    if (status) status.textContent = "Enregistrement arrêté.";
     return;
   }
 
@@ -1018,7 +980,7 @@ function toggleMic() {
 
     recognition.onstart = function() {
       isListening = true;
-      baseBeforeMic = (replyBox ? replyBox.value : userReply).trim();
+      baseBeforeMic = (writeInput ? writeInput.value : userReply).trim();
       if (btn) btn.classList.add("listening");
       if (label) label.textContent = "Arrêter le micro";
       if (status) status.textContent = "Je t’écoute… parle tranquillement.";
@@ -1034,13 +996,13 @@ function toggleMic() {
         ? (spoken ? baseBeforeMic + " " + spoken : baseBeforeMic)
         : spoken;
       userReply = merged;
-      if (replyBox) replyBox.value = merged;
+      if (writeInput) writeInput.value = merged;
     };
 
     recognition.onerror = function(e) {
       isListening = false;
       if (btn) btn.classList.remove("listening");
-      if (label) label.textContent = "Dicter au micro";
+      if (label) label.textContent = "Répondre au micro";
       if (status) {
         status.textContent = e.error === "not-allowed"
           ? "Autorise l’accès au micro dans ton navigateur."
@@ -1051,7 +1013,7 @@ function toggleMic() {
     recognition.onend = function() {
       isListening = false;
       if (btn) btn.classList.remove("listening");
-      if (label) label.textContent = "Dicter au micro";
+      if (label) label.textContent = "Répondre au micro";
       if (status && !status.textContent.includes("Autorise") && !status.textContent.includes("Impossible") && !status.textContent.includes("arrêtée")) {
         status.textContent = userReply.trim() ? "Terminé ! Compare ta réponse." : "Aucune voix détectée.";
       }
